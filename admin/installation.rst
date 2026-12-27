@@ -73,6 +73,8 @@ Launch Agate. This step will create/update the database schema for Agate and wil
 
 For the administrator accounts, the credentials are "administrator" as username and "password" as password. See User Directories Configuration to change it.
 
+To connect Opal, Mica or Amber to a new Agate server, set their keys first: see :ref:`default-applications`.
+
 Docker Image Installation
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -145,6 +147,10 @@ Upgrade
 -------
 
 The upgrade procedures are handled by the application itself.
+
+.. warning::
+
+  When upgrading from version 5.1.5 or earlier, the keys of the default applications must be changed manually: see :ref:`default-applications`.
 
 Debian Package Upgrade
 ~~~~~~~~~~~~~~~~~~~~~~
