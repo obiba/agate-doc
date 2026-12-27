@@ -14,6 +14,22 @@ Permissions
 
 Users with ``agate-administrator`` role can access these pages.
 
+.. _default-applications:
+
+Default Applications
+--------------------
+
+Agate creates the ``amber``, ``opal`` and ``mica`` applications at first start, along with their groups. From version 5.1.6, they are created without a key: an application cannot connect to Agate until its key is set.
+
+To connect one of these applications:
+
+* edit it in Agate and set a key: the edit dialog can generate one,
+* set the same key in the application: ``org.obiba.realm.service.key`` in Opal, ``agate.application.key`` in Mica (or the ``AGATE_APPLICATION_KEY`` environment variable with their Docker images).
+
+.. warning::
+
+  Up to version 5.1.5, these applications were created with the publicly known key ``changeit``. Anyone who can reach Agate can use this key to list the users of an application and to sign up in its groups. **Upgrading does not change the existing keys**: set a new key for each of the three applications, including the ones that are not used, then review the users of these applications and the members of their groups. From version 5.1.6, Agate logs a warning at startup for each application that still uses this key.
+
 Operations
 ----------
 
@@ -25,7 +41,7 @@ Creates a new application that can access agate with the defined name and key. T
 Edit an application
 ~~~~~~~~~~~~~~~~~~~
 
-Edits an application's properties. The name can not be changed.
+Edits an application's properties. The name can not be changed. The current key is not shown: leave the field empty to keep it, or enter a new key to replace it. The key must then be changed in the application as well.
 
 The **Fallback notification templates** property is the templates folder from which the notification templates missing in the application's own folder are taken (for instance the ``mica`` folder for a Mica server registered with another name). "None" means no fallback.
 
